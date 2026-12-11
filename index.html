@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лев — Царь зверей | Энциклопедия Panthera leo</title>
+    <style>
+        :root {
+            --bg-sand: #fdf8f0;
+            --bg-card: #ffffff;
+            --bg-warm: #f5ebd6;
+            --primary-gold: #c87d28;
+            --primary-dark: #4a2c11;
+            --accent-amber: #e69d35;
+            --text-main: #2d1e12;
+            --text-muted: #6b533b;
+            --border-light: #e6d5b8;
+            --shadow: 0 10px 25px rgba(74, 44, 17, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-sand);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(253, 248, 240, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Контейнер секций */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.05rem;
+        }
+
+        /* Hero-секция */
+        .hero {
+            background: linear-gradient(135deg, #4a2c11 0%, #7a491d 60%, #b86f24 100%);
+            color: #fff;
+            padding: 5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #f5e6d3;
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.22);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: #ffca7a;
+        }
+
+        .stat-box span {
+            font-size: 0.82rem;
+            color: #e8d5bd;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-amber);
+            color: var(--primary-dark);
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #ffb347;
+            transform: translateY(-2px);
+        }
+
+        .hero-art {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lion-emblem {
+            width: 290px;
+            height: 290px;
+            background: radial-gradient(circle, rgba(255,202,122,0.25) 0%, rgba(74,44,17,0) 70%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Сетка О виде */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .taxonomy-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .taxonomy-table td {
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--bg-warm);
+            font-size: 0.95rem;
+        }
+
+        .taxonomy-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .taxonomy-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 45%;
+        }
+
+        /* Интерактивный переключатель Самец / Самка */
+        .gender-switch-box {
+            background: var(--bg-warm);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .switch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            background: #e6d5b8;
+            padding: 0.3rem;
+            border-radius: 50px;
+        }
+
+        .toggle-btn {
+            padding: 0.55rem 1.3rem;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            font-weight: 700;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .gender-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .g-stat {
+            background: var(--bg-card);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .g-stat .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .g-stat .value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+        }
+
+        .gender-desc {
+            margin-top: 1.2rem;
+            color: var(--text-main);
+            font-size: 0.98rem;
+        }
+
+        /* Вкладки Образ жизни */
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary-gold);
+            color: #fff;
+            border-color: var(--primary-gold);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .highlight-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .highlight-list li {
+            padding-left: 1.6rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+
+        .highlight-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+
+        .info-callout {
+            background: var(--bg-warm);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        /* Карточки фактов */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .fact-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.6rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-gold);
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .fact-card h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-short {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        .fact-more {
+            display: none;
+            margin-top: 0.9rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed var(--border-light);
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .fact-card.open .fact-more {
+            display: block;
+        }
+
+        .fact-hint {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        /* Викторина */
+        .quiz-section {
+            background: var(--bg-warm);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .quiz-box {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-progress {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 1rem 1.2rem;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            background: var(--bg-sand);
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--primary-gold);
+            background: #fff;
+        }
+
+        .quiz-option.correct {
+            background: #e6f6ec;
+            border-color: #2e8b57;
+            color: #1b5e3a;
+        }
+
+        .quiz-option.wrong {
+            background: #fdeaea;
+            border-color: #c93b3b;
+            color: #8a1f1f;
+        }
+
+        .quiz-feedback {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--bg-warm);
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .quiz-controls {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Футер */
+        footer {
+            background: var(--primary-dark);
+            color: #e8d5bd;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #ffca7a;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 850px) {
+            .hero-inner, .about-grid, .tab-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .gender-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .facts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero-stats, .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                gap: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🦁 <span>PANTHERA</span> LEO</a>
+            <nav>
+                <ul>
+                    <li><a href="#about">О виде</a></li>
+                    <li><a href="#lifestyle">Образ жизни</a></li>
+                    <li><a href="#facts">Интересные факты</a></li>
+                    <li><a href="#quiz">Викторина</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Первый экран -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="badge">Panthera leo • Семейство Кошачьи</div>
+                <h1>Лев — властелин африканских саванн</h1>
+                <p>Вторая по величине из ныне живущих больших кошек после тигра и единственная кошка, живущая большими семейными группами — прайдами.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <strong>до 250 кг</strong>
+                        <span>Масса взрослого самца</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>до 80 км/ч</strong>
+                        <span>Скорость в рывке</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>до 8 км</strong>
+                        <span>Слышимость рыка</span>
+                    </div>
+                </div>
+
+                <a href="#about" class="btn">Изучить энциклопедию</a>
+            </div>
+
+            <div class="hero-art">
+                <div class="lion-emblem">
+                    <!-- Стилизованная векторная эмблема льва -->
+                    <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="88" fill="#8C4A19" stroke="#FFCA7A" stroke-width="3"/>
+                        <path d="M100 22L122 36L148 34L158 58L178 74L172 100L178 126L158 142L148 166L122 164L100 178L78 164L52 166L42 142L22 126L28 100L22 74L42 58L52 34L78 36L100 22Z" fill="#5C2E0E"/>
+                        <ellipse cx="100" cy="104" rx="44" ry="48" fill="#E8A84C"/>
+                        <path d="M62 72C54 62 64 52 74 62" fill="#E8A84C"/>
+                        <path d="M138 72C146 62 136 52 126 62" fill="#E8A84C"/>
+                        <circle cx="83" cy="94" r="5" fill="#2D1E12"/>
+                        <circle cx="117" cy="94" r="5" fill="#2D1E12"/>
+                        <path d="M92 114L108 114L100 124Z" fill="#4A2C11"/>
+                        <path d="M100 124V133M100 133C94 138 87 136 85 132M100 133C106 138 113 136 115 132" stroke="#4A2C11" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M84 142C90 148 110 148 116 142" stroke="#FFF8EB" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел: О виде -->
+    <section id="about" class="container">
+        <h2 class="section-title">Биологический портрет</h2>
+        <p class="section-subtitle">Львы обладают ярко выраженным половым диморфизмом: самцы значительно крупнее самок и украшены роскошной гривой.</p>
+
+        <div class="about-grid">
+            <div class="card">
+                <h3>📋 Научная классификация</h3>
+                <table class="taxonomy-table">
+                    <tr><td>Царство</td><td>Животные (Animalia)</td></tr>
+                    <tr><td>Тип</td><td>Хордовые (Chordata)</td></tr>
+                    <tr><td>Класс</td><td>Млекопитающие (Mammalia)</td></tr>
+                    <tr><td>Отряд</td><td>Хищные (Carnivora)</td></tr>
+                    <tr><td>Семейство</td><td>Кошачьи (Felidae)</td></tr>
+                    <tr><td>Род</td><td>Пантеры (Panthera)</td></tr>
+                    <tr><td>Вид</td><td>Лев (Panthera leo)</td></tr>
+                    <tr><td>Охранный статус</td><td>Уязвимый вид (VU)</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🌍 Ареал обитания и подвиды</h3>
+                <p style="margin-bottom: 1rem;">Исторически львы населяли большую часть Африки, Южную Европу, Ближний Восток и Индию. Сегодня в дикой природе сохранились две основные популяции:</p>
+                <ul class="highlight-list">
+                    <li><strong>Африканские львы:</strong> обитают в саваннах, редколесьях и полупустынях к югу от Сахары (Танзания, Кения, ЮАР, Ботсвана).</li>
+                    <li><strong>Азиатский (индийский) лев:</strong> небольшая реликтовая популяция численностью около 650–700 особей, живущая исключительно в Гирском лесу (штат Гуджарат, Индия).</li>
+                </ul>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.92rem;">Львы избегают густых тропических лесов и безводных пустынь, предпочитая открытые пространства с высокой травой.</p>
+            </div>
+        </div>
+
+        <!-- Интерактивное сравнение -->
+        <div class="gender-switch-box">
+            <div class="switch-header">
+                <div>
+                    <h3 style="color: var(--primary-dark);">Сравнение самца и самки</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Нажмите на переключатель, чтобы увидеть различия</p>
+                </div>
+                <div class="toggle-buttons">
+                    <button class="toggle-btn active" onclick="setGender('male', this)">Самец (Лев)</button>
+                    <button class="toggle-btn" onclick="setGender('female', this)">Самка (Львица)</button>
+                </div>
+            </div>
+
+            <div class="gender-stats">
+                <div class="g-stat">
+                    <div class="label">Средний вес</div>
+                    <div class="value" id="g-weight">170–250 кг</div>
+                </div>
+                <div class="g-stat">
+                    <div class="label">Длина тела (без хвоста)</div>
+                    <div class="value" id="g-length">1,8–2,1 м</div>
+                </div>
+                <div class="g-stat">
+                    <div class="label">Высота в холке</div>
+                    <div class="value" id="g-height">до 120 см</div>
+                </div>
+                <div class="g-stat">
+                    <div class="label">Главная роль в прайде</div>
+                    <div class="value" id="g-role">Защита территории</div>
+                </div>
+            </div>
+
+            <p class="gender-desc" id="g-desc">
+                <strong>Особенности самца:</strong> Главный отличительный признак — густая грива, которая начинает расти примерно в 1 год и темнеет с возрастом. Тёмная и пышная грива сигнализирует о высоком уровне тестостерона, здоровье и защищает шею в схватках с соперниками.
+            </p>
+        </div>
+    </section>
+
+    <!-- Раздел: Образ жизни -->
+    <section id="lifestyle" class="container" style="padding-top: 1rem;">
+        <h2 class="section-title">Социальная жизнь и охота</h2>
+        <p class="section-subtitle">В отличие от тигров, леопардов и ягуаров, львы — социальные животные со сложной иерархией.</p>
+
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="openTab('pride', this)">👑 Структура прайда</button>
+            <button class="tab-btn" onclick="openTab('hunting', this)">⚡ Тактика охоты</button>
+            <button class="tab-btn" onclick="openTab('cubs', this)">🐾 Воспитание львят</button>
+        </div>
+
+        <div id="pride" class="tab-content active">
+            <div class="tab-grid">
+                <div>
+                    <h3>Как устроен львиный прайд</h3>
+                    <p>Прайд обычно состоит из 10–15 особей, хотя в богатых дичью районах (например, кратер Нгоронгоро) может достигать 30–40 животных.</p>
+                    <ul class="highlight-list">
+                        <li><strong>Ядро прайда:</strong> несколько родственных самок (матери, сёстры, дочери), которые остаются в родном прайде всю жизнь.</li>
+                        <li><strong>Коалиция самцов:</strong> от 1 до 4 взрослых самцов, не состоящих в родстве с самками. Они удерживают власть над прайдом в среднем 2–3 года, пока их не вытеснят более молодые соперники.</li>
+                        <li><strong>Кочевники:</strong> молодые самцы, изгнанные из прайда в возрасте 2–3 лет, странствуют по саванне в одиночку или парами.</li>
+                    </ul>
+                </div>
+                <div class="info-callout">
+                    <strong>Границы владений:</strong><br><br>
+                    Территория одного прайда может занимать от 20 до 400 км² в зависимости от количества добычи. Самцы ежедневно патрулируют границы, оставляя запаховые метки и громогласным рыком предупреждая чужаков.
+                </div>
+            </div>
+        </div>
+
+        <div id="hunting" class="tab-content">
+            <div class="tab-grid">
+                <div>
+                    <h3>Командная работа в сумерках</h3>
+                    <p>Львы — не самые выносливые бегуны, поэтому их главная ставка — скрытность, засада и слаженные действия группы.</p>
+                    <ul class="highlight-list">
+                        <li><strong>Кто охотится:</strong> до 85–90% всей добычи обеспечивают львицы. Они легче, быстрее и манёвреннее самцов.</li>
+                        <li><strong>Роль самцов:</strong> самцы подключаются к охоте на очень крупную и опасную дичь — взрослых африканских буйволов, жирафов или молодых слонов.</li>
+                        <li><strong>Рацион:</strong> антилопы гну, зебры, бородавочники, газели и буйволы. За один присест взрослый лев способен съесть до 30 кг мяса.</li>
+                    </ul>
+                </div>
+                <div class="info-callout">
+                    <strong>Охотничья стратегия:</strong><br><br>
+                    Львицы делятся на «фланговых» (обходят стадо с боков, отрезая пути к отступлению) и «загонщиков» (гонят жертву прямо в засаду). Охотятся преимущественно ночью или на рассвете.
+                </div>
+            </div>
+        </div>
+
+        <div id="cubs" class="tab-content">
+            <div class="tab-grid">
+                <div>
+                    <h3>Детский сад в саванне</h3>
+                    <p>Беременность львицы длится около 110 дней. На свет обычно появляется от 1 до 4 слепых и беспомощных котят весом около 1,5 кг.</p>
+                    <ul class="highlight-list">
+                        <li><strong>Пятнистый камуфляж:</strong> новорождённые львята покрыты тёмными пятнами, которые помогают им прятаться в траве и исчезают по мере взросления.</li>
+                        <li><strong>Общая забота:</strong> самки прайда часто приносят потомство одновременно. Львицы выкармливают молоком не только своих, но и чужих детёнышей прайда.</li>
+                        <li><strong>Взросление:</strong> к 6 месяцам львята переходят на мясную пищу, а к 1,5–2 годам начинают самостоятельно участвовать в охоте.</li>
+                    </ul>
+                </div>
+                <div class="info-callout">
+                    <strong>Суровый отбор:</strong><br><br>
+                    До двухлетнего возраста в дикой природе доживает лишь около 20–30% львят. Главные угрозы — голод в засушливый сезон, гиены и новые самцы, захватившие прайд.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел: Интересные факты -->
+    <section id="facts" class="container">
+        <h2 class="section-title">6 удивительных фактов о львах</h2>
+        <p class="section-subtitle">Нажмите на любую карточку, чтобы узнать подробности.</p>
+
+        <div class="facts-grid">
+            <div class="fact-card" onclick="this.classList.toggle('open')">
+                <div class="fact-icon">😴</div>
+                <h4>Мастера отдыха</h4>
+                <p class="fact-short">Львы проводят во сне и дрёме до 20 часов в сутки.</p>
+                <div class="fact-more">Такой режим помогает экономить энергию в жарком климате саванны и переваривать большие объёмы белковой пищи. Пик активности приходится на прохладные ночные и утренние часы.</div>
+                <span class="fact-hint">Нажмите, чтобы раскрыть ↓</span>
+            </div>
+
+            <div class="fact-card" onclick="this.classList.toggle('open')">
+                <div class="fact-icon">📢</div>
+                <h4>Самый громкий голос</h4>
+                <p class="fact-short">Рык взрослого льва достигает громкости в 114 децибел.</p>
+                <div class="fact-more">Это сопоставимо с шумом реактивного двигателя или рок-концерта. Особое строение подъязычной кости позволяет львам издавать низкий раскатистый звук, слышный за 8 километров.</div>
+                <span class="fact-hint">Нажмите, чтобы раскрыть ↓</span>
+            </div>
+
+            <div class="fact-card" onclick="this.classList.toggle('open')">
+                <div class="fact-icon">🪪</div>
+                <h4>Уникальные «отпечатки»</h4>
+                <p class="fact-short">У каждого льва неповторимый узор точек
+
+                
